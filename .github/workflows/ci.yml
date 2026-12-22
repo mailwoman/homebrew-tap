@@ -1,0 +1,67 @@
+name: Test Homebrew Tap
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-formula:
+    name: Brew test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - macos-latest
+          - ubuntu-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - name: Checkout tap
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Configure Homebrew PATH
+        run: |
+          if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+            echo "/home/linuxbrew/.linuxbrew/bin" >> "${GITHUB_PATH}"
+            echo "/home/linuxbrew/.linuxbrew/sbin" >> "${GITHUB_PATH}"
+          elif [ -x /opt/homebrew/bin/brew ]; then
+            eval "$(/opt/homebrew/bin/brew shellenv)"
+            echo "/opt/homebrew/bin" >> "${GITHUB_PATH}"
+            echo "/opt/homebrew/sbin" >> "${GITHUB_PATH}"
+          fi
+          brew --version
+
+      - name: Update Homebrew
+        run: brew update
+
+      - name: Link local tap
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/mailwoman/homebrew-tap"
+          mkdir -p "$(dirname "${TAP_DIR}")"
+          rm -rf "${TAP_DIR}"
+          ln -s "${GITHUB_WORKSPACE}" "${TAP_DIR}"
+          brew tap-info mailwoman/tap
+
+      - name: Style check formula
+        run: brew style mailwoman/tap/mailwoman
+
+      - name: Audit formula
+        run: brew audit --strict mailwoman/tap/mailwoman
+
+      - name: Install formula from source
+        run: brew install --build-from-source --verbose mailwoman/tap/mailwoman
+
+      - name: Test formula
+        run: brew test --verbose mailwoman/tap/mailwoman
