@@ -52,6 +52,7 @@ jobs:
           mkdir -p "$(dirname "${TAP_DIR}")"
           rm -rf "${TAP_DIR}"
           ln -s "${GITHUB_WORKSPACE}" "${TAP_DIR}"
+          brew trust mailwoman/tap
           brew tap-info mailwoman/tap
 
       - name: Style check formula
