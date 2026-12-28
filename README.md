@@ -1,6 +1,6 @@
 # Mailwoman Homebrew Tap
 
-Official Homebrew tap for [Mailwoman](https://mailwoman.post), the offline neural postal-address parser, geocoder, and POI search CLI.
+Official Homebrew tap for [Mailwoman](https://mailwoman.post) — the offline address intelligence platform for parsing, geocoding, and record matching.
 
 ## Install
 
@@ -33,7 +33,7 @@ mailwoman parse "350 5th Ave, New York, NY 10118"
 
 ## Documentation
 
-Full CLI and library documentation lives at [mailwoman.post/docs](https://mailwoman.post/docs).
+Full CLI and library documentation lives at [mailwoman.post/developers](https://mailwoman.post/developers).
 
 ## License
 

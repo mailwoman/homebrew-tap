@@ -1,5 +1,5 @@
 class Mailwoman < Formula
-  desc "Offline neural postal-address parser, geocoder, and POI search CLI"
+  desc "Offline address intelligence CLI for parsing, geocoding, and matching"
   homepage "https://mailwoman.post"
   url "https://registry.npmjs.org/mailwoman/-/mailwoman-14.0.1.tgz"
   sha256 "1842f1972aab1bead837ebda9583723c59d5505ae1f3c80ae46d406a9bacab89"
