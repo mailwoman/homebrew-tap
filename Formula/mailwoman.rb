@@ -1,8 +1,8 @@
 class Mailwoman < Formula
   desc "Offline neural postal-address parser, geocoder, and POI search CLI"
   homepage "https://mailwoman.post"
-  url "https://registry.npmjs.org/mailwoman/-/mailwoman-13.1.0.tgz"
-  sha256 "264a0314a5e38a01bf9fdb0ce901782c41835d2c31dea42e2b7c05d523921fdc"
+  url "https://registry.npmjs.org/mailwoman/-/mailwoman-14.0.1.tgz"
+  sha256 "1842f1972aab1bead837ebda9583723c59d5505ae1f3c80ae46d406a9bacab89"
   # Dual-licensed: AGPL-3.0-only OR LicenseRef-Commercial
   license "AGPL-3.0-only"
 
