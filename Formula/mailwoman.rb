@@ -11,7 +11,9 @@ class Mailwoman < Formula
   allow_network_access! :build
 
   def install
-    system "npm", "install", *std_npm_args
+    # Homebrew's std_npm_args sets --min-release-age=1, which rejects sibling
+    # @mailwoman/* packages published in the same coordinated release within 24h.
+    system "npm", "install", *std_npm_args, "--no-min-release-age"
     bin.install_symlink libexec.glob("bin/*")
   end
 
