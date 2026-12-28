@@ -37,4 +37,4 @@ Full CLI and library documentation lives at [mailwoman.post/docs](https://mailwo
 
 ## License
 
-Dual-licensed under `AGPL-3.0-only OR LicenseRef-Commercial`. See [`LICENSE`](./LICENSE) for full open-source terms and commercial licensing contact information (`hello@sister.software`).
+This Homebrew tap repository is licensed under `MIT` (see [`LICENSE`](./LICENSE)). The installed `mailwoman` CLI package remains dual-licensed under `AGPL-3.0-only OR LicenseRef-Commercial` (contact `hello@sister.software` for commercial licensing).
